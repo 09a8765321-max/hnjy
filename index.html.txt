@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hope Horizon Welfare – Every Drop of Blood Gives Hope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red: #C62828; --red-dark: #b71c1c; --red-light: #FFEBEE;
+      --blue: #E3F2FD; --blue-dark: #1565C0;
+      --green: #2E7D32; --green-light: #E8F5E9;
+      --dark: #263238; --gray: #F5F5F5; --muted: #607D8B;
+      --border: rgba(38,50,56,0.12); --white: #ffffff;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+      --shadow-lg: 0 10px 40px rgba(0,0,0,0.14);
+      --radius: 14px; --radius-sm: 10px; --radius-xl: 24px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--dark); background: var(--white); line-height: 1.6; overflow-x: hidden; }
+    h1,h2,h3,h4,h5 { font-family: 'Poppins', sans-serif; line-height: 1.2; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; font-family: 'Inter', sans-serif; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+    /* UTILITIES */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 80px 0; }
+    .section-alt { background: var(--gray); }
+    .badge { display: inline-block; padding: 4px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; font-family: 'Poppins', sans-serif; margin-bottom: 14px; }
+    .badge-red { background: rgba(198,40,40,.12); color: var(--red); }
+    .badge-green { background: rgba(46,125,50,.12); color: var(--green); }
+    .section-title { font-size: clamp(28px,4vw,40px); font-weight: 800; color: var(--dark); margin-bottom: 14px; }
+    .section-sub { color: var(--muted); max-width: 520px; font-size: 15px; }
+    .text-center { text-align: center; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+
+    /* BUTTONS */
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; border-radius: var(--radius-sm); font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; transition: all .22s ease; border: 2px solid transparent; }
+    .btn-primary { background: var(--red); color: var(--white); box-shadow: 0 4px 14px rgba(198,40,40,.35); }
+    .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--red); border-color: var(--red); }
+    .btn-outline:hover { background: var(--red); color: var(--white); }
+    .btn-white { background: var(--white); color: var(--red); }
+    .btn-white:hover { background: #FFCDD2; }
+    .btn-ghost { background: transparent; border-color: var(--white); color: var(--white); }
+    .btn-ghost:hover { background: rgba(255,255,255,.12); }
+    .btn-green { background: var(--green); color: var(--white); box-shadow: 0 4px 14px rgba(46,125,50,.3); }
+    .btn-green:hover { background: #1B5E20; transform: translateY(-1px); }
+    .btn-full { width: 100%; justify-content: center; }
+
+    /* FORMS */
+    .form-label { display: block; font-weight: 600; font-size: 13px; color: var(--dark); margin-bottom: 6px; }
+    .form-input { width: 100%; padding: 11px 16px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--white); font-size: 14px; color: var(--dark); transition: border-color .2s, box-shadow .2s; outline: none; }
+    .form-input:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(198,40,40,.12); }
+    .form-group { margin-bottom: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* TOP BANNER */
+    .top-banner { background: var(--red); color: white; text-align: center; padding: 9px 16px; font-size: 13px; font-weight: 600; position: relative; z-index: 1001; }
+    .top-banner a { text-decoration: underline; opacity: .85; }
+
+    /* NAVBAR */
+    #navbar { position: fixed; top: 32px; left: 0; right: 0; z-index: 1000; transition: all .3s; }
+    #navbar.scrolled { top: 0; background: rgba(255,255,255,.97); backdrop-filter: blur(12px); box-shadow: var(--shadow-sm); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo-icon { width: 38px; height: 38px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; }
+    .nav-logo-icon svg { width: 20px; height: 20px; fill: white; }
+    .nav-logo strong { font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 800; color: var(--dark); display: block; }
+    .nav-logo span { font-size: 10px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: .08em; }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-links a { padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; color: rgba(38,50,56,.8); transition: all .2s; }
+    .nav-links a:hover { color: var(--red); background: rgba(198,40,40,.06); }
+    .nav-ctas { display: flex; gap: 10px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 6px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--dark); border-radius: 2px; display: block; }
+    #mobile-menu { display: none; position: fixed; top: 100px; left: 0; right: 0; z-index: 999; background: var(--white); border-top: 1px solid var(--border); padding: 16px 24px 20px; box-shadow: var(--shadow-md); }
+    #mobile-menu.open { display: block; }
+    #mobile-menu a { display: block; padding: 12px 0; font-weight: 500; border-bottom: 1px solid var(--border); font-size: 15px; color: var(--dark); }
+    .mobile-ctas { display: flex; gap: 10px; margin-top: 14px; }
+    .mobile-ctas .btn { flex: 1; justify-content: center; }
+
+    /* HERO */
+    #hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding-top: 100px; background: linear-gradient(135deg, #7f0000 0%, #C62828 50%, #880e0e 100%); }
+    .hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1615461066159-fea0960485d5?w=1920&h=1080&fit=crop&auto=format'); background-size: cover; background-position: center; opacity: .18; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(170deg, rgba(127,0,0,.75) 0%, rgba(198,40,40,.65) 50%, rgba(20,0,0,.88) 100%); }
+    .hero-content { position: relative; z-index: 2; text-align: center; color: white; padding: 60px 24px 80px; max-width: 860px; margin: 0 auto; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.15); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 6px 16px; font-size: 13px; font-weight: 600; margin-bottom: 24px; }
+    .hero-title { font-size: clamp(40px,7vw,76px); font-weight: 900; line-height: 1.08; margin-bottom: 18px; }
+    .hero-title span { color: #FFCDD2; }
+    .hero-sub { font-size: clamp(16px,2vw,20px); color: rgba(255,255,255,.85); max-width: 580px; margin: 0 auto 36px; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 56px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; max-width: 720px; margin: 0 auto; }
+    .hero-stat { background: rgba(255,255,255,.12); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.2); border-radius: var(--radius); padding: 16px 12px; text-align: center; }
+    .hero-stat strong { display: block; font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 900; }
+    .hero-stat span { font-size: 11px; color: rgba(255,255,255,.72); font-weight: 500; display: block; }
+    .hero-wave { position: absolute; bottom: 0; left: 0; right: 0; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .about-img-wrap { position: relative; }
+    .about-img { border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-lg); }
+    .about-img img { width: 100%; height: 380px; object-fit: cover; }
+    .about-badge-float { position: absolute; bottom: -20px; right: -16px; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-md); padding: 12px 16px; display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); }
+    .about-badge-float .icon-circle { width: 44px; height: 44px; border-radius: 50%; background: rgba(198,40,40,.1); display: flex; align-items: center; justify-content: center; }
+    .about-badge-float .icon-circle svg { width: 22px; height: 22px; fill: var(--red); }
+    .about-badge-float strong { display: block; font-family: 'Poppins', sans-serif; font-size: 14px; color: var(--dark); }
+    .about-badge-float span { font-size: 12px; color: var(--muted); }
+    .about-trust { position: absolute; top: -16px; left: 4px; background: var(--green); color: white; border-radius: var(--radius-sm); padding: 8px 14px; display: flex; align-items: center; gap: 6px; box-shadow: var(--shadow-md); }
+    .about-trust svg { width: 16px; height: 16px; fill: white; }
+    .about-trust span { font-size: 13px; font-weight: 700; font-family: 'Poppins', sans-serif; }
+    .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+    .mv-card { padding: 16px; border-radius: var(--radius-sm); }
+    .mv-card.blue { background: var(--blue); }
+    .mv-card.pink { background: var(--red-light); }
+    .mv-card strong { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; color: var(--dark); display: block; margin-bottom: 6px; }
+    .mv-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .timeline { display: flex; flex-direction: column; gap: 12px; }
+    .timeline-item { display: flex; align-items: center; gap: 14px; }
+    .timeline-year { width: 52px; height: 28px; border-radius: 999px; background: var(--red); color: white; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .timeline-line { flex: 1; height: 1px; background: var(--border); }
+    .timeline-text { font-size: 13px; font-weight: 500; color: var(--dark); text-align: right; min-width: 190px; }
+
+    /* DONATION CARDS */
+    .donation-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-bottom: 28px; }
+    .d-card { padding: 24px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--white); box-shadow: var(--shadow-sm); transition: all .22s; }
+    .d-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .d-card-icon { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; transition: transform .22s; }
+    .d-card:hover .d-card-icon { transform: scale(1.08); }
+    .d-card-icon svg { width: 26px; height: 26px; }
+    .d-card h3 { font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .d-card p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+    .blood-groups { background: var(--white); border-radius: var(--radius); padding: 22px; border: 1px solid var(--border); margin-bottom: 28px; }
+    .blood-groups h3 { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; color: var(--dark); text-align: center; margin-bottom: 14px; }
+    .bg-badges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .bg-badge { padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 13px; border: 2px solid; }
+    .bg-badge.neg { border-color: var(--red); color: var(--red); background: var(--red-light); }
+    .bg-badge.pos { border-color: var(--blue-dark); color: var(--blue-dark); background: var(--blue); }
+
+    /* REQUEST BLOOD */
+    .request-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .emergency-box { background: var(--red-light); border: 1px solid rgba(198,40,40,.2); border-radius: var(--radius); padding: 20px; display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px; }
+    .emergency-box .icon { width: 44px; height: 44px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .emergency-box .icon svg { width: 20px; height: 20px; fill: white; }
+    .emergency-box strong { font-family: 'Poppins', sans-serif; color: var(--red); font-weight: 700; display: block; margin-bottom: 4px; }
+    .emergency-box .hotline { font-size: 22px; font-weight: 900; font-family: 'Poppins', sans-serif; color: var(--dark); }
+    .emergency-box .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .feature-list { display: flex; flex-direction: column; gap: 12px; }
+    .feature-item { display: flex; align-items: center; gap: 10px; }
+    .feature-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .feature-item span { font-size: 14px; font-weight: 500; color: var(--dark); }
+    .form-box { background: var(--gray); border-radius: var(--radius-xl); padding: 32px; border: 1px solid var(--border); }
+    .form-box h3 { font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 700; color: var(--dark); margin-bottom: 22px; }
+    .upload-area { border: 2px dashed var(--border); border-radius: var(--radius-sm); padding: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; transition: all .2s; }
+    .upload-area:hover { border-color: rgba(198,40,40,.4); background: rgba(198,40,40,.03); }
+    .upload-area svg { width: 22px; height: 22px; fill: var(--muted); }
+    .upload-area span { font-size: 13px; color: var(--muted); }
+    .success-box { text-align: center; padding: 40px 20px; display: none; }
+    .success-box .check-circle { width: 80px; height: 80px; border-radius: 50%; background: rgba(46,125,50,.12); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+    .success-box .check-circle svg { width: 40px; height: 40px; fill: var(--green); }
+
+    /* PROCESS */
+    .process-steps { display: flex; align-items: flex-start; position: relative; }
+    .process-steps::before { content:''; position: absolute; top: 26px; left: 26px; right: 26px; height: 2px; background: linear-gradient(90deg, var(--red) 0%, rgba(198,40,40,.2) 100%); z-index: 0; }
+    .process-step { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 10px; position: relative; z-index: 1; }
+    .process-icon { width: 52px; height: 52px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(198,40,40,.4); margin-bottom: 14px; }
+    .process-icon svg { width: 22px; height: 22px; fill: white; }
+    .process-num { font-size: 10px; font-weight: 700; color: var(--red); font-family: 'Poppins', sans-serif; margin-bottom: 4px; letter-spacing: .1em; }
+    .process-title { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .process-desc { font-size: 12px; color: var(--muted); line-height: 1.6; max-width: 120px; margin: 0 auto; }
+
+    /* DONATE */
+    .donate-box { max-width: 680px; margin: 0 auto; background: var(--gray); border-radius: var(--radius-xl); padding: 36px; border: 1px solid var(--border); }
+    .donate-amounts { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 16px; }
+    .amt-btn { padding: 18px 8px; border-radius: var(--radius-sm); font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 22px; border: 2px solid var(--border); background: var(--white); color: var(--dark); transition: all .2s; cursor: pointer; }
+    .amt-btn:hover { border-color: rgba(198,40,40,.4); }
+    .amt-btn.active { background: var(--red); color: white; border-color: var(--red); box-shadow: 0 4px 14px rgba(198,40,40,.3); transform: scale(1.03); }
+    .custom-input-wrap { position: relative; margin-bottom: 14px; }
+    .custom-input-wrap .prefix { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-weight: 600; color: var(--muted); }
+    .impact-bar { background: var(--blue); border-radius: var(--radius-sm); padding: 12px 16px; display: flex; align-items: center; gap: 10px; margin-bottom: 16px; color: var(--blue-dark); font-size: 13px; font-weight: 500; }
+    .impact-bar svg { width: 18px; height: 18px; fill: var(--blue-dark); flex-shrink: 0; }
+    .payment-icons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pay-chip { padding: 6px 14px; background: var(--white); border: 1px solid var(--border); border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    .donate-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; }
+    .donate-success { display: none; text-align: center; padding: 48px 20px; }
+
+    /* STATS */
+    #stats { background: linear-gradient(135deg, #7f0000, #C62828); color: white; }
+    .stats-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 32px; }
+    .stat-num { font-family: 'Poppins', sans-serif; font-size: clamp(32px,4vw,52px); font-weight: 900; display: block; margin-bottom: 4px; }
+    .stat-label { font-size: 12px; color: rgba(255,255,255,.7); font-weight: 600; text-transform: uppercase; letter-spacing: .07em; }
+
+    /* TESTIMONIALS */
+    .testimonial-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .t-card { background: var(--gray); border-radius: var(--radius); padding: 24px; border: 1px solid var(--border); transition: box-shadow .22s; }
+    .t-card:hover { box-shadow: var(--shadow-md); }
+    .stars { display: flex; gap: 3px; margin-bottom: 14px; }
+    .stars svg { width: 16px; height: 16px; fill: #F57F17; }
+    .t-card blockquote { font-size: 14px; color: var(--dark); line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+    .t-author { display: flex; align-items: center; gap: 12px; }
+    .t-author img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--blue); }
+    .t-author strong { display: block; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; color: var(--dark); }
+    .t-author span { font-size: 12px; color: var(--muted); }
+
+    /* DRIVES */
+    .drives-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+    .drive-card { border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow-sm); background: var(--white); transition: all .22s; }
+    .drive-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .drive-header { background: var(--red); padding: 14px 16px; color: white; }
+    .drive-header strong { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; display: block; }
+    .drive-header span { font-size: 12px; color: rgba(255,255,255,.75); }
+    .drive-body { padding: 16px; }
+    .drive-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+    .drive-row svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; }
+    .drive-row span { font-size: 13px; color: var(--muted); }
+    .drive-row.slots span { color: var(--green); font-weight: 600; }
+    .drive-btn { width: 100%; padding: 9px; border-radius: var(--radius-sm); font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 13px; border: none; background: rgba(198,40,40,.1); color: var(--red); cursor: pointer; transition: all .2s; margin-top: 4px; }
+    .drive-btn:hover { background: var(--red); color: white; }
+
+    /* GALLERY */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .gallery-item { border-radius: var(--radius); overflow: hidden; background: var(--blue); }
+    .gallery-item img { width: 100%; height: 220px; object-fit: cover; transition: transform .5s; display: block; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item.wide { grid-column: span 2; }
+
+    /* VOLUNTEER */
+    .vol-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; margin-bottom: 36px; }
+    .vol-card { background: var(--white); border-radius: var(--radius); padding: 24px; border: 1px solid var(--border); text-align: center; box-shadow: var(--shadow-sm); transition: all .22s; }
+    .vol-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .vol-icon { width: 64px; height: 64px; border-radius: 18px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+    .vol-icon svg { width: 30px; height: 30px; }
+    .vol-card h3 { font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .vol-card p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+    /* FAQ */
+    .faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+    .faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; background: var(--white); cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 15px; color: var(--dark); text-align: left; border: none; gap: 16px; transition: background .2s; }
+    .faq-q:hover { background: var(--gray); }
+    .faq-q svg { width: 20px; height: 20px; fill: var(--red); flex-shrink: 0; transition: transform .3s; }
+    .faq-q.open svg { transform: rotate(180deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .faq-a.open { max-height: 200px; }
+    .faq-a p { padding: 0 22px 18px; font-size: 14px; color: var(--muted); line-height: 1.75; }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; }
+    .contact-info-card { background: var(--white); border-radius: var(--radius); padding: 20px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+    .contact-info-icon { width: 44px; height: 44px; border-radius: 50%; background: rgba(198,40,40,.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-info-icon svg { width: 20px; height: 20px; fill: var(--red); }
+    .contact-info-label { font-size: 10px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 3px; }
+    .contact-info-val { font-weight: 500; font-size: 15px; color: var(--dark); }
+    .map-placeholder { background: var(--blue); border-radius: var(--radius); height: 180px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; color: var(--blue-dark); border: 1px solid rgba(21,101,192,.15); margin-bottom: 18px; }
+    .map-placeholder svg { width: 40px; height: 40px; fill: var(--blue-dark); opacity: .5; }
+    .map-placeholder p { font-size: 13px; opacity: .7; font-weight: 500; }
+    .social-row { display: flex; gap: 10px; }
+    .social-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--white); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all .2s; }
+    .social-btn:hover { background: var(--red); border-color: var(--red); }
+    .social-btn:hover svg { stroke: white; fill: white; }
+    .social-btn svg { width: 18px; height: 18px; fill: var(--muted); stroke: var(--muted); transition: all .2s; }
+    .contact-form-box { background: var(--white); border-radius: var(--radius-xl); padding: 32px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+
+    /* FOOTER */
+    footer { background: #1a2226; color: white; }
+    .footer-newsletter { border-bottom: 1px solid rgba(255,255,255,.1); padding: 36px 0; }
+    .newsletter-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .newsletter-inner h3 { font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .newsletter-inner p { color: rgba(255,255,255,.6); font-size: 14px; }
+    .newsletter-form { display: flex; gap: 10px; }
+    .newsletter-form input { padding: 11px 18px; border-radius: var(--radius-sm); background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: white; font-size: 14px; width: 260px; outline: none; }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,.45); }
+    .footer-main { padding: 52px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .footer-logo .logo-icon { width: 38px; height: 38px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; }
+    .footer-logo .logo-icon svg { width: 20px; height: 20px; fill: white; }
+    .footer-logo strong { font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 800; display: block; }
+    .footer-logo span { font-size: 10px; color: var(--red); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+    .footer-brand p { color: rgba(255,255,255,.55); font-size: 14px; line-height: 1.75; max-width: 260px; margin-bottom: 20px; }
+    .footer-social { display: flex; gap: 10px; }
+    .f-social-btn { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s; border: none; }
+    .f-social-btn:hover { background: var(--red); }
+    .f-social-btn svg { width: 16px; height: 16px; }
+    .footer-col h4 { font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 18px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li button { background: none; border: none; color: rgba(255,255,255,.55); font-size: 14px; cursor: pointer; transition: color .2s; padding: 0; font-family: 'Inter', sans-serif; }
+    .footer-col ul li button:hover { color: white; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .footer-bottom p { color: rgba(255,255,255,.35); font-size: 13px; }
+    .heart-line { display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,.4); font-size: 13px; }
+    .heart-line svg { width: 16px; height: 16px; fill: var(--red); }
+
+    /* MODAL */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .25s; }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal { background: white; border-radius: var(--radius-xl); padding: 36px; max-width: 520px; width: 100%; box-shadow: var(--shadow-lg); transform: scale(.95); transition: transform .25s; max-height: 90vh; overflow-y: auto; }
+    .modal-overlay.open .modal { transform: scale(1); }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .modal-header h3 { font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 800; color: var(--dark); }
+    .modal-close { width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--gray); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .modal-close svg { width: 18px; height: 18px; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* BACK TO TOP */
+    #back-top { position: fixed; bottom: 28px; right: 28px; z-index: 999; width: 48px; height: 48px; border-radius: 50%; background: var(--red); color: white; border: none; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(198,40,40,.4); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(3,1fr); }
+      .donation-cards { grid-template-columns: repeat(2,1fr); }
+      .drives-grid { grid-template-columns: repeat(2,1fr); }
+      .vol-grid { grid-template-columns: repeat(2,1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 820px) {
+      .section { padding: 60px 0; }
+      .about-grid, .request-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-img-wrap { margin-bottom: 48px; }
+      .hero-stats { grid-template-columns: repeat(2,1fr); }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .mv-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item.wide { grid-column: span 2; }
+      .process-steps { flex-direction: column; gap: 24px; }
+      .process-steps::before { display: none; }
+      .process-step { flex-direction: row; text-align: left; gap: 16px; }
+      .process-step .process-icon { margin-bottom: 0; flex-shrink: 0; }
+      .process-desc { max-width: none; margin: 0; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); gap: 20px; }
+      .nav-links, .nav-ctas { display: none; }
+      .hamburger { display: flex; }
+      .donate-amounts { grid-template-columns: repeat(2,1fr); }
+      .newsletter-inner { flex-direction: column; align-items: flex-start; }
+      .newsletter-form { width: 100%; }
+      .newsletter-form input { flex: 1; width: auto; }
+    }
+    @media (max-width: 540px) {
+      .hero-title { font-size: 36px; }
+      .drives-grid, .vol-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item.wide { grid-column: span 1; }
+      .donation-cards { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BANNER -->
+<div class="top-banner">🩸 Emergency blood needed — O- donors urgently required. <a href="#request-blood">View Requests →</a></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2C9.5 2 5 7 5 12.5a7 7 0 0014 0C19 7 14.5 2 12 2z"/></svg></div>
+      <div><strong>Hope Horizon Welfare</strong><span>Est. 2018</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#donate-blood">Donate Blood</a></li>
+      <li><a href="#request-blood">Request Blood</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#volunteer">Volunteer</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-ctas">
+      <a href="#request-blood" class="btn btn-outline" style="padding:9px 18px;font-size:14px;">Request Blood</a>
+      <a href="#donate" class="btn btn-primary" style="padding:9px 18px;font-size:14px;">Donate Now</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div id="mobile-menu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#donate-blood" onclick="closeMobile()">Donate Blood</a>
+  <a href="#request-blood" onclick="closeMobile()">Request Blood</a>
+  <a href="#events" onclick="closeMobile()">Events</a>
+  <a href="#volunteer" onclick="closeMobile()">Volunteer</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <div class="mobile-ctas">
+    <a href="#request-blood" class="btn btn-outline" onclick="closeMobile()">Request Blood</a>
+    <a href="#donate" class="btn btn-primary" onclick="closeMobile()">Donate Now</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✅ Registered Nonprofit Organization · 501(c)(3)</div>
+    <h1 class="hero-title">Together We Can<br><span>Save Lives.</span></h1>
+    <p class="hero-sub">Join our mission to provide life-saving blood and support to Thalassemia patients. Every drop of blood gives hope. Every donation saves a life.</p>
+    <div class="hero-btns">
+      <a href="#donate-blood" class="btn btn-white">🩸 Donate Blood</a>
+      <a href="#donate" class="btn btn-ghost">❤️ Donate Now</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>15K+</strong><span>Lives Saved</span></div>
+      <div class="hero-stat"><strong>3,200</strong><span>Registered Donors</span></div>
+      <div class="hero-stat"><strong>8,500+</strong><span>Blood Requests Fulfilled</span></div>
+      <div class="hero-stat"><strong>250</strong><span>Active Volunteers</span></div>
+    </div>
+  </div>
+  <div class="hero-wave"><svg viewBox="0 0 1440 80" fill="none"><path d="M0 40C360 80 1080 0 1440 40L1440 80L0 80Z" fill="white"/></svg></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid reveal">
+      <div class="about-img-wrap">
+        <div class="about-trust"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg><span>100% Transparent</span></div>
+        <div class="about-img"><img src="https://images.unsplash.com/photo-1615461065624-21b562ee5566?w=700&h=500&fit=crop&auto=format" alt="Healthcare professionals" /></div>
+        <div class="about-badge-float">
+          <div class="icon-circle"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          <div><strong>Est. 2018</strong><span>Registered Nonprofit</span></div>
+        </div>
+      </div>
+      <div>
+        <span class="badge badge-red">Our Story</span>
+        <h2 class="section-title">Why Hope Horizon Exists</h2>
+        <p style="color:var(--muted);line-height:1.75;margin-bottom:16px;font-size:15px;">Founded in 2018 by doctors, donors, and Thalassemia families, Hope Horizon was born from a heartbreaking reality: thousands of children were missing life-saving transfusions because no coordinated system existed.</p>
+        <p style="color:var(--muted);line-height:1.75;margin-bottom:24px;font-size:15px;">Thalassemia patients require blood transfusions every 2–4 weeks just to survive. We bridge this critical gap every single day.</p>
+        <div class="mv-grid">
+          <div class="mv-card blue"><strong>Our Mission</strong><p>Ensure every Thalassemia patient has access to safe, timely blood and treatment support.</p></div>
+          <div class="mv-card pink"><strong>Our Vision</strong><p>A world where no patient suffers for lack of blood and every donor gives with pride.</p></div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-year">2018</div><div class="timeline-line"></div><div class="timeline-text">Founded with 12 volunteer donors</div></div>
+          <div class="timeline-item"><div class="timeline-year">2020</div><div class="timeline-line"></div><div class="timeline-text">Reached 1,000 registered donors</div></div>
+          <div class="timeline-item"><div class="timeline-year">2022</div><div class="timeline-line"></div><div class="timeline-text">Opened 3 regional coordination centers</div></div>
+          <div class="timeline-item"><div class="timeline-year">2025</div><div class="timeline-line"></div><div class="timeline-text">8,500+ patients served nationwide</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOOD DONATION -->
+<section id="donate-blood" class="section section-alt">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:44px;">
+      <span class="badge badge-red">Blood Donation</span>
+      <h2 class="section-title">Be a Hero with a Needle</h2>
+      <p class="section-sub mx-auto">Your blood is someone's lifeline. Thalassemia patients need transfusions every 2–4 weeks to survive.</p>
+    </div>
+    <div class="donation-cards reveal">
+      <div class="d-card"><div class="d-card-icon" style="background:#FFEBEE;"><svg viewBox="0 0 24 24" fill="#C62828"><path d="M12 2C9.5 2 5 7 5 12.5a7 7 0 0014 0C19 7 14.5 2 12 2z"/></svg></div><h3>Become a Blood Donor</h3><p>Register once and be matched automatically whenever your blood type is needed near you.</p></div>
+      <div class="d-card"><div class="d-card-icon" style="background:#E3F2FD;"><svg viewBox="0 0 24 24" fill="#1565C0"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg></div><h3>Find Blood Camps</h3><p>Locate upcoming blood drives in your city. Walk in or reserve a slot in advance.</p></div>
+      <div class="d-card"><div class="d-card-icon" style="background:#FFF3E0;"><svg viewBox="0 0 24 24" fill="#E65100"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.12-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg></div><h3>Emergency Blood Requests</h3><p>Critical patients can request urgent blood. We activate our network within 60 minutes.</p></div>
+      <div class="d-card"><div class="d-card-icon" style="background:#E8F5E9;"><svg viewBox="0 0 24 24" fill="#2E7D32"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><h3>Eligibility Requirements</h3><p>Adults aged 18–65, 50kg+, no recent illness. Full health screening on-site by our medical team.</p></div>
+      <div class="d-card"><div class="d-card-icon" style="background:#F3E5F5;"><svg viewBox="0 0 24 24" fill="#6A1B9A"><path d="M3 3h18v2H3zM7 7h10v2H7zm-2 4h14v2H5zm4 4h6v2H9zm-4 4h14v2H5z"/></svg></div><h3>Blood Types Needed</h3><p>All types welcome. O- is the universal donor. Check current urgency levels for your type.</p></div>
+      <div class="d-card"><div class="d-card-icon" style="background:#FCE4EC;"><svg viewBox="0 0 24 24" fill="#880E4F"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg></div><h3>Donation Process</h3><p>Register → Screen → Donate → Rest → Go. The actual blood draw takes under 10 minutes.</p></div>
+    </div>
+    <div class="blood-groups reveal">
+      <h3>Blood Groups We Always Need</h3>
+      <div class="bg-badges">
+        <span class="bg-badge pos">A+</span><span class="bg-badge neg">A−</span>
+        <span class="bg-badge pos">B+</span><span class="bg-badge neg">B−</span>
+        <span class="bg-badge pos">O+</span><span class="bg-badge neg">O− 🔴 Universal</span>
+        <span class="bg-badge pos">AB+</span><span class="bg-badge neg">AB−</span>
+      </div>
+    </div>
+    <div class="text-center reveal">
+      <button class="btn btn-primary" onclick="document.getElementById('donor-modal').classList.add('open')" style="font-size:16px;padding:15px 36px;">👥 Register as Donor</button>
+    </div>
+  </div>
+</section>
+
+<!-- REQUEST BLOOD -->
+<section id="request-blood" class="section">
+  <div class="container">
+    <div class="request-grid">
+      <div class="reveal">
+        <span class="badge badge-red">Emergency Support</span>
+        <h2 class="section-title">Request Blood for a Patient</h2>
+        <p style="color:var(--muted);line-height:1.75;margin-bottom:24px;font-size:15px;">Fill out the form and our coordination team will activate the nearest donor network within 60 minutes.</p>
+        <div class="emergency-box">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="white"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.12-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg></div>
+          <div><strong>24/7 Emergency Hotline</strong><div class="hotline">1-800-HOPE-HRZ</div><div class="sub">Available round the clock for critical requests</div></div>
+        </div>
+        <div class="feature-list">
+          <div class="feature-item"><svg viewBox="0 0 24 24" fill="#C62828"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg><span>Response within 60 minutes</span></div>
+          <div class="feature-item"><svg viewBox="0 0 24 24" fill="#2E7D32"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg><span>All blood is screened and certified safe</span></div>
+          <div class="feature-item"><svg viewBox="0 0 24 24" fill="#1565C0"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>Free coordination service — no hidden fees</span></div>
+        </div>
+      </div>
+      <div class="form-box reveal">
+        <div id="request-form-wrap">
+          <h3>Blood Request Form</h3>
+          <form id="request-form" onsubmit="submitRequest(event)">
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Patient Name *</label><input type="text" required class="form-input" placeholder="Full name" /></div>
+              <div class="form-group"><label class="form-label">Hospital *</label><input type="text" required class="form-input" placeholder="Hospital name" /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Blood Group *</label><select required class="form-input"><option value="">Select</option><option>A+</option><option>A−</option><option>B+</option><option>B−</option><option>O+</option><option>O−</option><option>AB+</option><option>AB−</option></select></div>
+              <div class="form-group"><label class="form-label">Units Required *</label><input type="number" required min="1" max="20" class="form-input" placeholder="e.g. 2" /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Urgency Level *</label><select required class="form-input"><option value="">Select level</option><option>Critical (Within hours)</option><option>Urgent (Within 24 hours)</option><option>Scheduled (Within a week)</option></select></div>
+              <div class="form-group"><label class="form-label">City *</label><input type="text" required class="form-input" placeholder="City" /></div>
+            </div>
+            <div class="form-group"><label class="form-label">Contact Number *</label><input type="tel" required class="form-input" placeholder="+1 (555) 000-0000" /></div>
+            <div class="form-group">
+              <label class="form-label">Upload Medical Report</label>
+              <label class="upload-area" style="display:flex;"><svg viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg><span>Click to upload (PDF, JPG, PNG)</span><input type="file" accept=".pdf,.jpg,.png" style="display:none;" /></label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" style="margin-top:8px;">📤 Submit Blood Request</button>
+          </form>
+        </div>
+        <div class="success-box" id="request-success">
+          <div class="check-circle"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+          <h3 style="font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:var(--dark);margin-bottom:8px;">Request Submitted!</h3>
+          <p style="color:var(--muted);font-size:14px;max-width:300px;margin:0 auto 20px;">Our team has been notified and will contact you within 60 minutes. Help is on the way.</p>
+          <button class="btn btn-primary" onclick="resetRequest()">Submit Another Request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATION PROCESS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:48px;">
+      <span class="badge badge-red">How It Works</span>
+      <h2 class="section-title">The Donation Process</h2>
+      <p class="section-sub mx-auto">Five simple steps between you and saving a life. The whole process takes under an hour.</p>
+    </div>
+    <div class="process-steps reveal">
+      <div class="process-step"><div class="process-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div><div><div class="process-num">STEP 01</div><div class="process-title">Register</div><div class="process-desc">Sign up online or at a camp. Takes 5 minutes.</div></div></div>
+      <div class="process-step"><div class="process-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg></div><div><div class="process-num">STEP 02</div><div class="process-title">Health Screening</div><div class="process-desc">Quick hemoglobin & BP check by our nurses.</div></div></div>
+      <div class="process-step"><div class="process-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M12 2C9.5 2 5 7 5 12.5a7 7 0 0014 0C19 7 14.5 2 12 2z"/></svg></div><div><div class="process-num">STEP 03</div><div class="process-title">Blood Donation</div><div class="process-desc">Under 10 minutes. You won't feel a thing.</div></div></div>
+      <div class="process-step"><div class="process-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M19.5 3.5L18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2 4.5 3.5 3 2v20l1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15 22l1.5-1.5L18 22l1.5-1.5L21 22V2l-1.5 1.5zM19 19.09H5V4.91h14v14.18zM7 15h10v2H7zm0-4h10v2H7zm0-4h10v2H7z"/></svg></div><div><div class="process-num">STEP 04</div><div class="process-title">Blood Testing</div><div class="process-desc">Every unit is screened for safety before use.</div></div></div>
+      <div class="process-step"><div class="process-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><div><div class="process-num">STEP 05</div><div class="process-title">Delivered to Patient</div><div class="process-desc">Your blood reaches a patient within 24 hours.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section id="donate" class="section">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:36px;">
+      <span class="badge badge-green">Financial Support</span>
+      <h2 class="section-title">Your Money, Their Medicine</h2>
+      <p class="section-sub mx-auto">93 cents of every dollar goes directly to patients — blood testing, transport, and family support.</p>
+    </div>
+    <div class="donate-box reveal">
+      <div id="donate-form-wrap">
+        <h3 style="font-family:'Poppins',sans-serif;font-weight:700;font-size:17px;margin-bottom:18px;">Choose an amount</h3>
+        <div class="donate-amounts">
+          <button class="amt-btn" onclick="selectAmount(10,this)">$10</button>
+          <button class="amt-btn active" onclick="selectAmount(25,this)">$25</button>
+          <button class="amt-btn" onclick="selectAmount(50,this)">$50</button>
+          <button class="amt-btn" onclick="selectAmount(100,this)">$100</button>
+        </div>
+        <div class="form-group custom-input-wrap">
+          <label class="form-label">Custom Amount</label>
+          <span class="prefix">$</span>
+          <input type="number" id="custom-amount" class="form-input" placeholder="Enter amount" oninput="updateImpact()" style="padding-left:32px;" />
+        </div>
+        <div class="impact-bar"><svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg><span id="impact-text">$25 funds 1 blood transfusion for a Thalassemia patient.</span></div>
+        <div class="payment-icons">
+          <span class="pay-chip">VISA</span><span class="pay-chip">Mastercard</span><span class="pay-chip">PayPal</span><span class="pay-chip">Apple Pay</span><span class="pay-chip">Google Pay</span>
+        </div>
+        <button class="btn btn-green btn-full" onclick="submitDonation()" style="font-size:16px;padding:15px;">🔒 Donate Securely</button>
+        <p class="donate-note">Your donation is tax-deductible. Receipt sent to your email.</p>
+      </div>
+      <div class="donate-success" id="donate-success">
+        <div style="font-size:64px;">✅</div>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:24px;font-weight:800;color:var(--dark);margin:16px 0 8px;">Thank You!</h3>
+        <p id="donate-thanks" style="color:var(--muted);margin-bottom:20px;">Your generous donation will directly help patients receive life-saving blood transfusions.</p>
+        <button class="btn btn-primary" onclick="resetDonation()">Donate Again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATISTICS -->
+<section id="stats" class="section">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:48px;">
+      <h2 style="font-family:'Poppins',sans-serif;font-size:clamp(28px,4vw,40px);font-weight:900;color:white;">Our Impact in Numbers</h2>
+      <p style="color:rgba(255,255,255,.7);margin-top:10px;">Every number represents a life changed, a family relieved, a future saved.</p>
+    </div>
+    <div class="stats-grid reveal">
+      <div class="stat-item text-center"><span class="stat-num" data-target="15000" data-suffix="+">0</span><div class="stat-label">Blood Donations</div></div>
+      <div class="stat-item text-center"><span class="stat-num" data-target="8500" data-suffix="+">0</span><div class="stat-label">Patients Helped</div></div>
+      <div class="stat-item text-center"><span class="stat-num" data-target="3200" data-suffix="">0</span><div class="stat-label">Active Donors</div></div>
+      <div class="stat-item text-center"><span class="stat-num" data-target="250" data-suffix="">0</span><div class="stat-label">Volunteers</div></div>
+      <div class="stat-item text-center"><span class="stat-num" data-target="120" data-suffix="">0</span><div class="stat-label">Blood Drives</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS STORIES -->
+<section class="section">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:44px;">
+      <span class="badge badge-red">Real Stories</span>
+      <h2 class="section-title">Lives Transformed</h2>
+      <p class="section-sub mx-auto">Behind every statistic is a human being. Here are stories that keep us going.</p>
+    </div>
+    <div class="testimonial-grid reveal">
+      <div class="t-card"><div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><blockquote>"Before Hope Horizon, my family struggled to find blood every month. Now I get regular transfusions on time. I can go to school again. I can dream again."</blockquote><div class="t-author"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&h=200&fit=crop&auto=format" alt="Amara Osei" /><div><strong>Amara Osei</strong><span>Thalassemia Patient, Age 14</span></div></div></div>
+      <div class="t-card"><div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><blockquote>"I donate every 8 weeks. Knowing my blood directly reaches children with Thalassemia gives my small act enormous meaning. The team is wonderful."</blockquote><div class="t-author"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&h=200&fit=crop&auto=format" alt="Dr. Sarah Chen" /><div><strong>Dr. Sarah Chen</strong><span>Blood Donor & Pediatrician</span></div></div></div>
+      <div class="t-card"><div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><blockquote>"Volunteering transformed my life. Organizing blood drives connected me with hundreds of compassionate people. This is what humanity looks like."</blockquote><div class="t-author"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&auto=format" alt="Marcus Rivera" /><div><strong>Marcus Rivera</strong><span>Volunteer Coordinator</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOOD DRIVES -->
+<section id="events" class="section section-alt">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:44px;">
+      <span class="badge badge-red">Events</span>
+      <h2 class="section-title">Upcoming Blood Drives</h2>
+      <p class="section-sub mx-auto">Join us at a location near you. Walk-ins welcome — reserve a slot to skip the wait.</p>
+    </div>
+    <div class="drives-grid reveal">
+      <div class="drive-card"><div class="drive-header"><strong>Aug 3, 2026</strong><span>New York</span></div><div class="drive-body"><div class="drive-row"><svg viewBox="0 0 24 24" fill="#C62828"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg><span>City Community Center</span></div><div class="drive-row"><svg viewBox="0 0 24 24" fill="#607D8B"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg><span>9:00 AM – 4:00 PM</span></div><div class="drive-row slots"><svg viewBox="0 0 24 24" fill="#2E7D32"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span>12 slots available</span></div><button class="drive-btn">Register</button></div></div>
+      <div class="drive-card"><div class="drive-header"><strong>Aug 10, 2026</strong><span>Chicago</span></div><div class="drive-body"><div class="drive-row"><svg viewBox="0 0 24 24" fill="#C62828"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg><span>Riverside Medical Plaza</span></div><div class="drive-row"><svg viewBox="0 0 24 24" fill="#607D8B"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg><span>10:00 AM – 5:00 PM</span></div><div class="drive-row slots"><svg viewBox="0 0 24 24" fill="#2E7D32"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span>8 slots available</span></div><button class="drive-btn">Register</button></div></div>
+      <div class="drive-card"><div class="drive-header"><strong>Aug 17, 2026</strong><span>Houston</span></div><div class="drive-body"><div class="drive-row"><svg viewBox="0 0 24 24" fill="#C62828"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg><span>Sundale Mall Atrium</span></div><div class="drive-row"><svg viewBox="0 0 24 24" fill="#607D8B"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg><span>11:00 AM – 6:00 PM</span></div><div class="drive-row slots"><svg viewBox="0 0 24 24" fill="#2E7D32"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span>20 slots available</span></div><button class="drive-btn">Register</button></div></div>
+      <div class="drive-card"><div class="drive-header"><strong>Aug 24, 2026</strong><span>Los Angeles</span></div><div class="drive-body"><div class="drive-row"><svg viewBox="0 0 24 24" fill="#C62828"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg><span>Hope Horizon HQ</span></div><div class="drive-row"><svg viewBox="0 0 24 24" fill="#607D8B"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg><span>8:00 AM – 3:00 PM</span></div><div class="drive-row slots"><svg viewBox="0 0 24 24" fill="#2E7D32"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span>15 slots available</span></div><button class="drive-btn">Register</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:44px;">
+      <span class="badge badge-red">Gallery</span>
+      <h2 class="section-title">A Community in Action</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item wide"><img src="https://images.unsplash.com/photo-1615461066159-fea0960485d5?w=800&h=400&fit=crop&auto=format" alt="Blood donation camp" /></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1536856136534-bb679c52a9aa?w=400&h=300&fit=crop&auto=format" alt="Donor giving blood" /></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1615461065624-21b562ee5566?w=400&h=300&fit=crop&auto=format" alt="Nurse and patient" /></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1758599668209-783bd3691ec8?w=400&h=300&fit=crop&auto=format" alt="Volunteers" /></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1484863137850-59afcfe05386?w=400&h=300&fit=crop&auto=format" alt="Community" /></div>
+      <div class="gallery-item wide"><img src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=800&h=400&fit=crop&auto=format" alt="Healthcare professionals" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEER -->
+<section id="volunteer" class="section section-alt">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:44px;">
+      <span class="badge badge-green">Get Involved</span>
+      <h2 class="section-title">Volunteer with Us</h2>
+      <p class="section-sub mx-auto">You don't have to donate blood to save a life. Your time and skills matter just as much.</p>
+    </div>
+    <div class="vol-grid reveal">
+      <div class="vol-card"><div class="vol-icon" style="background:#FFEBEE;"><svg viewBox="0 0 24 24" fill="#C62828"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><h3>Become a Volunteer</h3><p>Help coordinate events, assist donors, and support patients at our centers.</p></div>
+      <div class="vol-card"><div class="vol-icon" style="background:#E3F2FD;"><svg viewBox="0 0 24 24" fill="#1565C0"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div><h3>Organize a Blood Drive</h3><p>Host a drive at your workplace, school, or community center. We handle the logistics.</p></div>
+      <div class="vol-card"><div class="vol-icon" style="background:#E8F5E9;"><svg viewBox="0 0 24 24" fill="#2E7D32"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></div><h3>Fundraising</h3><p>Run campaigns, marathons, or charity events and direct proceeds to our patients.</p></div>
+      <div class="vol-card"><div class="vol-icon" style="background:#F3E5F5;"><svg viewBox="0 0 24 24" fill="#6A1B9A"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg></div><h3>Awareness Campaigns</h3><p>Spread the word on social media, in schools, and in your neighborhood.</p></div>
+    </div>
+    <div class="text-center reveal">
+      <button class="btn btn-green" style="font-size:16px;padding:15px 40px;" onclick="document.getElementById('volunteer-modal').classList.add('open')">👥 Join Our Team</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:44px;">
+      <span class="badge badge-red">Common Questions</span>
+      <h2 class="section-title">Frequently Asked</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item"><button class="faq-q open" onclick="toggleFAQ(this)">Who can donate blood?<svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button><div class="faq-a open"><p>Adults aged 18–65 who weigh at least 50 kg, are in good health, and have no recent illness or infection can donate. Our health screeners assess eligibility on the day.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">How often can I donate blood?<svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button><div class="faq-a"><p>Whole blood donors can give every 56 days (8 weeks). Platelet donors can donate up to 24 times per year. We'll guide you through recommended intervals at registration.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">What is Thalassemia?<svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button><div class="faq-a"><p>Thalassemia is a hereditary blood disorder where the body produces insufficient hemoglobin, causing chronic anemia. Major patients require regular blood transfusions every 2–4 weeks just to survive.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">Is donating blood safe?<svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button><div class="faq-a"><p>Absolutely. All equipment is sterile, single-use, and disposed of after each donation. Our trained medical staff follow strict protocols. The process takes 45–60 minutes and most donors feel completely normal afterward.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">How are monetary donations used?<svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button><div class="faq-a"><p>Your donations fund blood transfusion costs, medical supplies, patient transport, family support programs, and awareness campaigns. We publish full financial transparency reports annually. 93¢ of every dollar goes directly to patients.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section section-alt">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:44px;">
+      <span class="badge badge-red">Get in Touch</span>
+      <h2 class="section-title">We Are Here for You</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div>
+        <div class="contact-info-card"><div class="contact-info-icon"><svg viewBox="0 0 24 24" fill="#C62828"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.12-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg></div><div><div class="contact-info-label">Phone</div><div class="contact-info-val">+1 (800) 467-3479</div></div></div>
+        <div class="contact-info-card"><div class="contact-info-icon"><svg viewBox="0 0 24 24" fill="#C62828"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div><div><div class="contact-info-label">Email</div><div class="contact-info-val">help@hopehorizon.org</div></div></div>
+        <div class="contact-info-card"><div class="contact-info-icon"><svg viewBox="0 0 24 24" fill="#C62828"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg></div><div><div class="contact-info-label">Address</div><div class="contact-info-val">1247 Compassion Ave, Suite 300<br>New York, NY 10001</div></div></div>
+        <div class="map-placeholder"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg><p>Google Maps — 1247 Compassion Ave, New York</p></div>
+        <div class="social-row">
+          <button class="social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="#607D8B"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></button>
+          <button class="social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#607D8B" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/></svg></button>
+          <button class="social-btn" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="#607D8B"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></button>
+          <button class="social-btn" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="#607D8B"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></button>
+        </div>
+      </div>
+      <div class="contact-form-box">
+        <h3 style="font-family:'Poppins',sans-serif;font-size:20px;font-weight:700;color:var(--dark);margin-bottom:22px;">Send a Message</h3>
+        <form onsubmit="return false;">
+          <div class="form-row"><div class="form-group"><label class="form-label">Your Name</label><input type="text" class="form-input" placeholder="Full name" /></div><div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="you@example.com" /></div></div>
+          <div class="form-group"><label class="form-label">Subject</label><input type="text" class="form-input" placeholder="How can we help?" /></div>
+          <div class="form-group"><label class="form-label">Message</label><textarea rows="4" class="form-input" placeholder="Write your message here..." style="resize:none;"></textarea></div>
+          <button type="button" class="btn btn-primary btn-full" id="contact-submit-btn" onclick="this.textContent='✓ Message Sent!';this.style.background='#2E7D32';this.disabled=true;setTimeout(()=>{this.textContent='📤 Send Message';this.style.background='';this.disabled=false;},3000)">📤 Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-newsletter"><div class="container"><div class="newsletter-inner"><div><h3>Stay Updated</h3><p>News on blood drives, patient stories, and impact reports.</p></div><div class="newsletter-form"><input type="email" placeholder="Your email address" /><button class="btn btn-primary" style="padding:11px 22px;font-size:14px;white-space:nowrap;">Subscribe</button></div></div></div></div>
+  <div class="footer-main"><div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><div class="logo-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M12 2C9.5 2 5 7 5 12.5a7 7 0 0014 0C19 7 14.5 2 12 2z"/></svg></div><div><strong>Hope Horizon Welfare</strong><span>Since 2018</span></div></div>
+        <p>"Every Drop of Blood Gives Hope. Every Donation Saves a Life." — Connecting donors with Thalassemia patients nationwide.</p>
+        <div class="footer-social"><button class="f-social-btn"><svg viewBox="0 0 24 24" fill="rgba(255,255,255,.8)"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></button><button class="f-social-btn"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/></svg></button><button class="f-social-btn"><svg viewBox="0 0 24 24" fill="rgba(255,255,255,.8)"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></button><button class="f-social-btn"><svg viewBox="0 0 24 24" fill="rgba(255,255,255,.8)"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></button></div>
+      </div>
+      <div class="footer-col"><h4>Organization</h4><ul><li><button>About Us</button></li><li><button>Our Team</button></li><li><button>Financials</button></li><li><button>Press</button></li><li><button>Careers</button></li></ul></div>
+      <div class="footer-col"><h4>Get Involved</h4><ul><li><button>Donate Blood</button></li><li><button>Donate Money</button></li><li><button>Volunteer</button></li><li><button>Organize Drive</button></li><li><button>Awareness</button></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><button>Request Blood</button></li><li><button>FAQ</button></li><li><button>Contact Us</button></li><li><button>Privacy Policy</button></li><li><button>Terms of Service</button></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Hope Horizon Welfare. All rights reserved. Registered 501(c)(3) Nonprofit.</p><div class="heart-line"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>Made with compassion for Thalassemia patients everywhere</div></div>
+  </div></div>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="donor-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <div class="modal-header"><h3>Register as Blood Donor</h3><button class="modal-close" onclick="document.getElementById('donor-modal').classList.remove('open')"><svg viewBox="0 0 24 24" fill="none" stroke="#607D8B" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <form onsubmit="this.innerHTML='<div style=text-align:center;padding:20px><div style=font-size:48px>✅</div><h3 style=font-family:Poppins,sans-serif;margin:12px 0;color:#263238>You are Registered!</h3><p style=color:#607D8B>Thank you for signing up as a donor. We will contact you when your blood type is needed nearby.</p></div>';return false;">
+      <div class="form-row"><div class="form-group"><label class="form-label">Full Name *</label><input type="text" required class="form-input" placeholder="Your full name" /></div><div class="form-group"><label class="form-label">Date of Birth *</label><input type="date" required class="form-input" /></div></div>
+      <div class="form-row"><div class="form-group"><label class="form-label">Blood Group *</label><select required class="form-input"><option value="">Select</option><option>A+</option><option>A−</option><option>B+</option><option>B−</option><option>O+</option><option>O−</option><option>AB+</option><option>AB−</option></select></div><div class="form-group"><label class="form-label">Phone *</label><input type="tel" required class="form-input" placeholder="+1 (555) 000-0000" /></div></div>
+      <div class="form-group"><label class="form-label">Email *</label><input type="email" required class="form-input" placeholder="you@example.com" /></div>
+      <div class="form-group"><label class="form-label">City *</label><input type="text" required class="form-input" placeholder="Your city" /></div>
+      <button type="submit" class="btn btn-primary btn-full">Complete Registration</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="volunteer-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <div class="modal-header"><h3>Join Our Volunteer Team</h3><button class="modal-close" onclick="document.getElementById('volunteer-modal').classList.remove('open')"><svg viewBox="0 0 24 24" fill="none" stroke="#607D8B" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <form onsubmit="this.innerHTML='<div style=text-align:center;padding:20px><div style=font-size:48px>🎉</div><h3 style=font-family:Poppins,sans-serif;margin:12px 0;color:#263238>Welcome to the Team!</h3><p style=color:#607D8B>We are thrilled to have you. Our volunteer coordinator will be in touch within 48 hours.</p></div>';return false;">
+      <div class="form-row"><div class="form-group"><label class="form-label">Full Name *</label><input type="text" required class="form-input" placeholder="Your full name" /></div><div class="form-group"><label class="form-label">Email *</label><input type="email" required class="form-input" placeholder="you@example.com" /></div></div>
+      <div class="form-group"><label class="form-label">Area of Interest *</label><select required class="form-input"><option value="">Select area</option><option>Event Coordination</option><option>Donor Assistance</option><option>Fundraising</option><option>Awareness Campaigns</option><option>Medical Support</option><option>Social Media</option></select></div>
+      <div class="form-group"><label class="form-label">Availability</label><select class="form-input"><option>Weekends only</option><option>Weekdays only</option><option>Both weekdays and weekends</option><option>Remote / online only</option></select></div>
+      <div class="form-group"><label class="form-label">Why do you want to volunteer?</label><textarea rows="3" class="form-input" placeholder="Share your motivation..." style="resize:none;"></textarea></div>
+      <button type="submit" class="btn btn-green btn-full">Submit Application</button>
+    </form>
+  </div>
+</div>
+
+<!-- BACK TO TOP -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+</button>
+
+<script>
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    const bt = document.getElementById('back-top');
+    if (window.scrollY > 400) { bt.style.opacity='1'; bt.style.pointerEvents='all'; bt.style.transform='scale(1)'; }
+    else { bt.style.opacity='0'; bt.style.pointerEvents='none'; bt.style.transform='scale(0.8)'; }
+  });
+
+  // Mobile menu
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  });
+  function closeMobile() { document.getElementById('mobile-menu').classList.remove('open'); }
+
+  // FAQ
+  function toggleFAQ(btn) {
+    const item = btn.closest('.faq-item');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      if (i !== item) { i.querySelector('.faq-q').classList.remove('open'); i.querySelector('.faq-a').classList.remove('open'); }
+    });
+    btn.classList.toggle('open');
+    item.querySelector('.faq-a').classList.toggle('open');
+  }
+
+  // Request blood form
+  function submitRequest(e) {
+    e.preventDefault();
+    document.getElementById('request-form-wrap').style.display = 'none';
+    document.getElementById('request-success').style.display = 'block';
+  }
+  function resetRequest() {
+    document.getElementById('request-form-wrap').style.display = 'block';
+    document.getElementById('request-success').style.display = 'none';
+    document.getElementById('request-form').reset();
+  }
+
+  // Donation
+  let selectedAmount = 25;
+  function selectAmount(amt, btn) {
+    selectedAmount = amt;
+    document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('custom-amount').value = '';
+    updateImpact();
+  }
+  function updateImpact() {
+    const custom = parseInt(document.getElementById('custom-amount').value) || 0;
+    const amt = custom > 0 ? custom : selectedAmount;
+    const n = Math.max(1, Math.floor(amt / 25));
+    document.getElementById('impact-text').textContent = `$${amt} funds ${n} blood transfusion${n!==1?'s':''} for a Thalassemia patient.`;
+  }
+  function submitDonation() {
+    const custom = parseInt(document.getElementById('custom-amount').value) || 0;
+    const amt = custom > 0 ? custom : selectedAmount;
+    document.getElementById('donate-thanks').textContent = `Your generous donation of $${amt} will directly help patients receive life-saving blood transfusions.`;
+    document.getElementById('donate-form-wrap').style.display = 'none';
+    document.getElementById('donate-success').style.display = 'block';
+  }
+  function resetDonation() {
+    document.getElementById('donate-form-wrap').style.display = 'block';
+    document.getElementById('donate-success').style.display = 'none';
+  }
+
+  // Animated counters
+  let countersRan = false;
+  function animateCounters() {
+    if (countersRan) return; countersRan = true;
+    document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+      const target = parseInt(el.dataset.target), suffix = el.dataset.suffix || '';
+      let current = 0;
+      const timer = setInterval(() => {
+        current += target / 60;
+        if (current >= target) { el.textContent = target.toLocaleString() + suffix; clearInterval(timer); }
+        else el.textContent = Math.floor(current).toLocaleString() + suffix;
+      }, 2000 / 60);
+    });
+  }
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (entry.target.closest('#stats')) animateCounters();
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const statsIO = new IntersectionObserver((e) => { if(e[0].isIntersecting){animateCounters();statsIO.disconnect();} }, {threshold:0.2});
+  if(document.getElementById('stats')) statsIO.observe(document.getElementById('stats'));
+</script>
+</body>
+</html>
